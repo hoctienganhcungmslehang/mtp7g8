@@ -1,0 +1,1893 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luyện Tập Tiếng Anh - Ms Lê Hằng English</title>
+  
+  <!-- Google Fonts: Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Canvas Confetti CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --bg-gradient-1: #8854C0;
+      --bg-gradient-2: #00C9A7;
+      --bg-gradient-3: #FDCB6E;
+      --bg-gradient-4: #E056FD;
+      --card-bg: rgba(255, 255, 255, 0.96);
+      --btn-default-bg: #F0F7F7;
+      --btn-default-border: #B2DFDB;
+      --btn-default-shadow: #80CBD2;
+      --btn-default-text: #2D3436;
+      --correct-green: #00D26A;
+      --correct-shadow: #00A352;
+      --wrong-red: #FF4757;
+      --wrong-shadow: #C02E3D;
+      --accent-orange: #FF9800;
+      --accent-yellow: #FFF8E1;
+      --accent-yellow-border: #FFB300;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Nunito', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(-45deg, var(--bg-gradient-1), var(--bg-gradient-2), var(--bg-gradient-3), var(--bg-gradient-4));
+      background-size: 400% 400%;
+      animation: gradientAnimation 16s ease infinite;
+      min-height: 100vh;
+      padding: 20px 12px 60px 12px;
+      color: #2D3436;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    @keyframes gradientAnimation {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Floating Background Shapes */
+    .bg-shape {
+      position: fixed;
+      opacity: 0.25;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatShape 12s infinite ease-in-out;
+    }
+
+    @keyframes floatShape {
+      0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+      50% { transform: translateY(-25px) rotate(15deg) scale(1.08); }
+    }
+
+    .shape-1 { top: 6%; left: 4%; width: 75px; animation-delay: 0s; }
+    .shape-2 { top: 22%; right: 5%; width: 85px; animation-delay: 2.5s; }
+    .shape-3 { bottom: 18%; left: 5%; width: 80px; animation-delay: 5s; }
+    .shape-4 { bottom: 6%; right: 6%; width: 90px; animation-delay: 1.5s; }
+
+    .main-wrapper {
+      max-width: 820px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Teacher Header */
+    .teacher-container {
+      text-align: center;
+    }
+
+    .teacher-header {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #ffffff;
+      background: rgba(0, 0, 0, 0.25);
+      display: inline-block;
+      padding: 6px 20px;
+      border-radius: 20px;
+      backdrop-filter: blur(6px);
+      margin-bottom: 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      letter-spacing: 0.5px;
+    }
+
+    /* Notice Box */
+    .notice-box {
+      background: #FFF3E0;
+      border: 3px dashed #FF9800;
+      border-radius: 20px;
+      padding: 16px 22px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      text-align: center;
+    }
+
+    .notice-title {
+      color: #E65100;
+      font-weight: 900;
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    .notice-content {
+      color: #424242;
+      font-size: 0.98rem;
+      line-height: 1.55;
+      font-weight: 700;
+    }
+
+    .notice-highlight {
+      display: block;
+      margin-top: 8px;
+      color: #D84315;
+      font-weight: 900;
+      font-style: italic;
+    }
+
+    /* Score Bar */
+    .score-bar {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 50px;
+      padding: 12px 28px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+      border: 2px solid rgba(255,255,255,0.8);
+      position: sticky;
+      top: 10px;
+      z-index: 10;
+    }
+
+    .score-item {
+      font-weight: 800;
+      font-size: 1rem;
+      color: #2D3436;
+    }
+
+    .score-val {
+      color: #6C5CE7;
+      font-size: 1.2rem;
+      font-weight: 900;
+    }
+
+    /* Section Banner */
+    .section-banner {
+      background: linear-gradient(135deg, #6C5CE7 0%, #a29bfe 100%);
+      color: #FFFFFF;
+      padding: 14px 22px;
+      border-radius: 18px;
+      font-size: 1.05rem;
+      font-weight: 900;
+      margin: 20px 0 20px 0;
+      box-shadow: 0 8px 20px rgba(108, 92, 231, 0.35);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Question Card */
+    .question-card {
+      background: var(--card-bg);
+      border-radius: 28px;
+      padding: 26px;
+      margin-bottom: 32px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18), 0 0 0 3px rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(12px);
+    }
+
+    /* WAVY CREAMY MILKY PINK / SKIN-TONE QUESTION HEADER BOX */
+    .q-header-box {
+      background: linear-gradient(135deg, #FFEBE9 0%, #FFD0CB 35%, #FFF2EE 70%, #FFE0DC 100%);
+      background-size: 200% 200%;
+      animation: waveFlow 6s ease-in-out infinite;
+      color: #4A2E2B;
+      padding: 20px 24px;
+      border-radius: 22px;
+      margin-bottom: 22px;
+      box-shadow: 0 10px 25px rgba(255, 182, 185, 0.45), inset 0 2px 4px rgba(255, 255, 255, 0.8);
+      position: relative;
+      overflow: hidden;
+      border: 2px solid #FFD3CE;
+    }
+
+    .q-header-box::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.5) 0%, rgba(255, 228, 225, 0) 60%);
+      animation: waveRotate 10s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes waveFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes waveRotate {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .q-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #C0392B;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .q-words-horizontal {
+      font-size: 1.18rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-align: center;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px solid #FFC6C0;
+      border-radius: 14px;
+      word-spacing: 3px;
+      color: #3E2723;
+      position: relative;
+      z-index: 1;
+      backdrop-filter: blur(4px);
+    }
+
+    .q-words-horizontal u {
+      text-decoration-color: #E65100;
+      text-decoration-thickness: 3px;
+      color: #D84315;
+    }
+
+    .word-sep {
+      color: #BCAAA4;
+      margin: 0 10px;
+      font-weight: 400;
+    }
+
+    /* 2x2 Option Grid */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 580px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* 3D Option Buttons */
+    .btn-option {
+      background-color: var(--btn-default-bg);
+      color: var(--btn-default-text);
+      border: 2px solid var(--btn-default-border);
+      border-radius: 20px;
+      padding: 16px 14px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 6px 0 var(--btn-default-shadow);
+      transition: all 0.15s ease;
+      user-select: none;
+      outline: none;
+      position: relative;
+    }
+
+    .btn-option:hover:not(:disabled) {
+      transform: scale(1.02) translateY(-2px);
+      background-color: #E0F2F1;
+      box-shadow: 0 8px 0 var(--btn-default-shadow);
+    }
+
+    .btn-option:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 var(--btn-default-shadow);
+    }
+
+    .btn-option u {
+      text-decoration-color: #E53935;
+      text-decoration-thickness: 3px;
+      color: #D32F2F;
+    }
+
+    .btn-option.correct {
+      background-color: var(--correct-green) !important;
+      color: #ffffff !important;
+      border-color: #00B058 !important;
+      box-shadow: 0 6px 0 var(--correct-shadow) !important;
+      transform: translateY(2px);
+    }
+
+    .btn-option.correct u {
+      color: #ffffff !important;
+      text-decoration-color: #ffffff !important;
+    }
+
+    .btn-option.wrong {
+      background-color: var(--wrong-red) !important;
+      color: #ffffff !important;
+      border-color: #E03140 !important;
+      box-shadow: 0 6px 0 var(--wrong-shadow) !important;
+      animation: shake 0.4s ease-in-out;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+
+    .btn-option.wrong u {
+      color: #ffffff !important;
+      text-decoration-color: #ffffff !important;
+    }
+
+    .btn-option:disabled {
+      cursor: default;
+    }
+
+    /* Explanation Box */
+    .explanation-box {
+      display: none;
+      background: #FFFFFF;
+      border-radius: 20px;
+      border-left: 8px solid var(--accent-orange);
+      padding: 22px;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+      animation: fadeIn 0.35s ease-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .exp-instruction-banner {
+      background-color: var(--accent-yellow);
+      border: 2px dashed var(--accent-yellow-border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #795548;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .exp-section-title {
+      font-weight: 900;
+      font-size: 1.05rem;
+      color: #2D3436;
+      margin-bottom: 12px;
+    }
+
+    .exp-list {
+      list-style: none;
+      padding-left: 0;
+      margin-bottom: 18px;
+    }
+
+    .exp-list-item {
+      margin-bottom: 12px;
+      font-size: 1rem;
+      line-height: 1.6;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .bullet {
+      color: #78909C;
+      font-weight: bold;
+    }
+
+    .word-en {
+      color: #1565C0;
+      font-weight: 800;
+      font-size: 1.08rem;
+    }
+
+    .ipa-badge {
+      background-color: #F3E5F5;
+      color: #7B1FA2;
+      border: 1px solid #E1BEE7;
+      padding: 2px 10px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 0.98rem;
+      display: inline-block;
+      margin: 0 4px;
+    }
+
+    .meaning-vn {
+      color: #D84315;
+      font-weight: 700;
+    }
+
+    .exp-why-box {
+      background-color: #FFF8E1;
+      border-radius: 14px;
+      padding: 16px 20px;
+      border: 1.5px solid #FFE082;
+    }
+
+    .why-title {
+      color: #2E7D32;
+      font-weight: 900;
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .why-text {
+      color: #37474F;
+      font-size: 1rem;
+      line-height: 1.6;
+      font-weight: 600;
+    }
+
+    .tip-tag {
+      display: inline-block;
+      background: #E8F5E9;
+      color: #2E7D32;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-top: 8px;
+      border: 1px solid #C8E6C9;
+    }
+
+    /* Summary Button & Modal */
+    .summary-btn-wrapper {
+      text-align: center;
+      margin-top: 35px;
+      margin-bottom: 20px;
+    }
+
+    .btn-summary {
+      background: linear-gradient(135deg, #FF9800, #F57C00);
+      color: #FFFFFF;
+      font-size: 1.25rem;
+      font-weight: 900;
+      padding: 18px 42px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(245, 124, 0, 0.4), 0 4px 0 #E65100;
+      transition: all 0.2s ease;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-summary:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 12px 30px rgba(245, 124, 0, 0.5), 0 6px 0 #E65100;
+    }
+
+    .btn-summary:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 10px rgba(245, 124, 0, 0.4), 0 1px 0 #E65100;
+    }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(8px);
+      z-index: 999;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: #FFFFFF;
+      border-radius: 32px;
+      max-width: 480px;
+      width: 100%;
+      padding: 36px 26px;
+      text-align: center;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+      animation: modalPop 0.3s ease-out;
+      position: relative;
+    }
+
+    @keyframes modalPop {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-icon {
+      font-size: 3.8rem;
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: #6C5CE7;
+      margin-bottom: 8px;
+    }
+
+    .modal-score {
+      font-size: 3rem;
+      font-weight: 900;
+      color: #00D26A;
+      margin: 14px 0;
+    }
+
+    .modal-message {
+      font-size: 1.1rem;
+      color: #2D3436;
+      line-height: 1.6;
+      font-weight: 700;
+      margin-bottom: 26px;
+    }
+
+    .btn-close-modal {
+      background: #6C5CE7;
+      color: white;
+      font-weight: 800;
+      font-size: 1.1rem;
+      padding: 14px 36px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(108, 92, 231, 0.4);
+      transition: all 0.2s ease;
+    }
+
+    .btn-close-modal:hover {
+      background: #5B4BC4;
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating SVG Background Shapes -->
+  <svg class="bg-shape shape-1" viewBox="0 0 24 24" fill="#FFEAA7">
+    <path d="M12 0L15.09 8.26L24 9.27L17.18 15.14L19.36 24L12 19.27L4.64 24L6.82 15.14L0 9.27L8.91 8.26L12 0Z"/>
+  </svg>
+  <svg class="bg-shape shape-2" viewBox="0 0 24 24" fill="#74B9FF">
+    <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4C9.11 4 6.6 5.64 5.35 8.04C2.34 8.36 0 10.91 0 14C0 17.31 2.69 20 6 20H19C21.76 20 24 17.76 24 15C24 12.36 21.95 10.22 19.35 10.04Z"/>
+  </svg>
+  <svg class="bg-shape shape-3" viewBox="0 0 24 24" fill="#FF7675">
+    <path d="M12 21.35L10.55 20.03C5.4 15.36 2 12.27 2 8.5C2 5.41 4.42 3 7.5 3C9.24 3 10.91 3.81 12 5.08C13.09 3.81 14.76 3 16.5 3C19.58 3 22 5.41 22 8.5C22 12.27 18.6 15.36 13.45 20.03L12 21.35Z"/>
+  </svg>
+  <svg class="bg-shape shape-4" viewBox="0 0 24 24" fill="#55E6C1">
+    <circle cx="12" cy="12" r="10"/>
+  </svg>
+
+  <div class="main-wrapper">
+    
+    <!-- Teacher Header -->
+    <div class="teacher-container">
+      <div class="teacher-header">Giáo viên tạo: Ms Lê Hằng English</div>
+    </div>
+
+    <!-- Important Notice Box -->
+    <div class="notice-box">
+      <div class="notice-title">⚠️ LỜI NHẮC CỰC KỲ QUAN TRỌNG ⚠️</div>
+      <div class="notice-content">
+        Chỉ có đọc kỹ giải thích ngay sau mỗi câu, sau đó ghi lại từ vựng/cấu trúc mới vào vở để học thì mới thực sự giỏi lên.<br>
+        Làm cho xong mà không đọc giải thích hay đọc qua loa không ghi chép thì chỉ tốn thời gian vô ích!
+        <span class="notice-highlight">* Kéo tới đâu, làm tới đó! *</span>
+      </div>
+    </div>
+
+    <!-- Score Dashboard -->
+    <div class="score-bar">
+      <div class="score-item">Tiến độ: <span id="completed-count" class="score-val">0</span> / <span id="total-count" class="score-val">40</span></div>
+      <div class="score-item">Điểm số: <span id="correct-count" class="score-val">0</span> Đúng</div>
+    </div>
+
+    <!-- Questions Container -->
+    <div id="questions-container"></div>
+
+    <!-- Summary Button -->
+    <div class="summary-btn-wrapper">
+      <button class="btn-summary" onclick="showSummaryModal()">TỔNG KẾT KẾT QUẢ 🏆</button>
+    </div>
+
+  </div>
+
+  <!-- Summary Modal Popup -->
+  <div class="modal-overlay" id="summaryModal">
+    <div class="modal-content">
+      <div class="modal-icon" id="modalIcon">🌟</div>
+      <div class="modal-title">KẾT QUẢ BÀI LÀM</div>
+      <div class="modal-score" id="modalScore">0/40</div>
+      <div class="modal-message" id="modalMessage">Hãy hoàn thành các câu hỏi để xem tổng kết nhé!</div>
+      <button class="btn-close-modal" onclick="closeSummaryModal()">Đóng / Xem lại bài</button>
+    </div>
+  </div>
+
+  <script>
+    // Audio Context Synthesizer (Web Audio API)
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new AudioCtx();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playDingSound() {
+      try {
+        initAudio();
+        const now = audioCtx.currentTime;
+        
+        const osc1 = audioCtx.createOscillator();
+        const gain1 = audioCtx.createGain();
+        osc1.type = 'sine';
+        osc1.frequency.setValueAtTime(523.25, now);
+        gain1.gain.setValueAtTime(0.25, now);
+        gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+        osc1.connect(gain1);
+        gain1.connect(audioCtx.destination);
+        osc1.start(now);
+        osc1.stop(now + 0.3);
+
+        const osc2 = audioCtx.createOscillator();
+        const gain2 = audioCtx.createGain();
+        osc2.type = 'sine';
+        osc2.frequency.setValueAtTime(659.25, now + 0.08);
+        gain2.gain.setValueAtTime(0.3, now + 0.08);
+        gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+        osc2.connect(gain2);
+        gain2.connect(audioCtx.destination);
+        osc2.start(now + 0.08);
+        osc2.stop(now + 0.45);
+      } catch (e) {
+        console.log('Audio error');
+      }
+    }
+
+    function playWrongSound() {
+      try {
+        initAudio();
+        const now = audioCtx.currentTime;
+        
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(220, now);
+        osc.frequency.setValueAtTime(185, now + 0.12);
+        osc.frequency.setValueAtTime(146, now + 0.24);
+        
+        gain.gain.setValueAtTime(0.2, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.45);
+        
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.45);
+      } catch (e) {
+        console.log('Audio error');
+      }
+    }
+
+    function triggerConfetti() {
+      if (typeof confetti === 'function') {
+        confetti({
+          particleCount: 65,
+          spread: 75,
+          origin: { y: 0.7 }
+        });
+      }
+    }
+
+    // Dataset extracted directly from image_db4dfa.png
+    const rawQuestions = [
+      // EXERCISE 1: PHONETICS (20 Questions)
+      {
+        section: "Exercise 1. Choose the word that has the underlined part pronounced differently from the others.",
+        id: 1,
+        instruction: "Chọn từ có phần gạch chân phát âm khác với các từ còn lại.",
+        headerWords: [
+          { text: "ven<u>ture</u>", raw: "venture" },
+          { text: "fu<u>ture</u>", raw: "future" },
+          { text: "ma<u>ture</u>", raw: "mature" },
+          { text: "cul<u>ture</u>", raw: "culture" }
+        ],
+        choices: [
+          { text: "A. ven<u>ture</u>", raw: "venture" },
+          { text: "B. fu<u>ture</u>", raw: "future" },
+          { text: "C. ma<u>ture</u>", raw: "mature" },
+          { text: "D. cul<u>ture</u>", raw: "culture" }
+        ],
+        correctRaw: "mature",
+        analysis: [
+          { word: "venture (n/v)", ipa: "/ˈven.tʃər/", meaning: "dự án kinh doanh ('ture' đọc /tʃər/)." },
+          { word: "future (n)", ipa: "/ˈfjuː.tʃər/", meaning: "tương lai ('ture' đọc /tʃər/)." },
+          { word: "mature (adj)", ipa: "/məˈtʃʊər/", meaning: "trưởng thành ('ture' nhận trọng âm đọc /tʃʊər/)." },
+          { word: "culture (n)", ipa: "/ˈkʌl.tʃər/", meaning: "văn hóa ('ture' đọc /tʃər/)." }
+        ],
+        why: "Phần gạch chân đuôi '-ture' ở <b>mature</b> mang trọng âm nên phát âm là [ /tʃʊər/ ], trong khi ở 3 từ còn lại đuôi '-ture' không nhận trọng âm nên phát âm nhẹ là [ /tʃər/ ]."
+      },
+      {
+        section: "Exercise 1. Choose the word that has the underlined part pronounced differently from the others.",
+        id: 2,
+        instruction: "Chọn từ có phần gạch chân phát âm khác với các từ còn lại.",
+        headerWords: [
+          { text: "t<u>ou</u>r", raw: "tour" },
+          { text: "sc<u>ou</u>r", raw: "scour" },
+          { text: "h<u>ou</u>r", raw: "hour" },
+          { text: "s<u>ou</u>r", raw: "sour" }
+        ],
+        choices: [
+          { text: "A. t<u>ou</u>r", raw: "tour" },
+          { text: "B. sc<u>ou</u>r", raw: "scour" },
+          { text: "C. h<u>ou</u>r", raw: "hour" },
+          { text: "D. s<u>ou</u>r", raw: "sour" }
+        ],
+        correctRaw: "tour",
+        analysis: [
+          { word: "tour (n)", ipa: "/tʊər/", meaning: "chuyến du lịch ('ou' đọc /ʊər/)." },
+          { word: "scour (v)", ipa: "/skaʊər/", meaning: "cọ rửa, lùng xới ('ou' đọc /aʊər/)." },
+          { word: "hour (n)", ipa: "/aʊər/", meaning: "giờ, tiếng đồng hồ ('ou' đọc /aʊər/)." },
+          { word: "sour (adj)", ipa: "/saʊər/", meaning: "chua ('ou' đọc /aʊər/)." }
+        ],
+        why: "Phần gạch chân ở <b>tour</b> phát âm là âm đôi [ /ʊər/ ], trong khi 3 từ còn lại cụm 'ou' phát âm là [ /aʊər/ ]."
+      },
+      {
+        section: "Exercise 1. Choose the word that has the underlined part pronounced differently from the others.",
+        id: 3,
+        instruction: "Chọn từ có phần gạch chân phát âm khác với các từ còn lại.",
+        headerWords: [
+          { text: "c<u>u</u>rious", raw: "curious" },
+          { text: "pl<u>u</u>ral", raw: "plural" },
+          { text: "d<u>u</u>ring", raw: "during" },
+          { text: "p<u>u</u>re", raw: "pure" }
+        ],
+        choices: [
+          { text: "A. c<u>u</u>rious", raw: "curious" },
+          { text: "B. pl<u>u</u>ral", raw: "plural" },
+          { text: "C. d<u>u</u>ring", raw: "during" },
+          { text: "D. p<u>u</u>re", raw: "pure" }
+        ],
+        correctRaw: "plural",
+        analysis: [
+          { word: "curious (adj)", ipa: "/ˈkjʊə.ri.əs/", meaning: "tò mò ('u' phát âm /jʊə/)." },
+          { word: "plural (adj/n)", ipa: "/ˈplʊə.rəl/", meaning: "số nhiều ('u' phát âm /ʊə/ không có âm /j/)." },
+          { word: "during (prep)", ipa: "/ˈdjʊə.rɪŋ/", meaning: "trong lúc ('u' phát âm /jʊə/)." },
+          { word: "pure (adj)", ipa: "/pjʊər/", meaning: "tinh khiết ('u' phát âm /jʊə/)." }
+        ],
+        why: "Phần gạch chân ở <b>plural</b> phát âm là [ /ʊə/ ] (không có âm /j/ phía trước), trong khi ở 3 từ còn lại chữ <i>u</i> đều phát âm chứa âm bán nguyên âm là [ /jʊə/ ]."
+      },
+      {
+        section: "Exercise 1. Choose the word that has the underlined part pronounced differently from the others.",
+        id: 4,
+        instruction: "Chọn từ có phần gạch chân phát âm khác với các từ còn lại.",
+        headerWords: [
+          { text: "s<u>oi</u>l", raw: "soil" },
+          { text: "h<u>oi</u>st", raw: "hoist" },
+          { text: "ch<u>oi</u>r", raw: "choir" },
+          { text: "v<u>oi</u>ce", raw: "voice" }
+        ],
+        choices: [
+          { text: "A. s<u>oi</u>l", raw: "soil" },
+          { text: "B. h<u>oi</u>st", raw: "hoist" },
+          { text: "C. ch<u>oi</u>r", raw: "choir" },
+          { text: "D. v<u>oi</u>ce", raw: "voice" }
+        ],
+        correctRaw: "choir",
+        analysis: [
+          { word: "soil (n)", ipa: "/sɔɪl/", meaning: "đất trồng ('oi' đọc /ɔɪ/)." },
+          { word: "hoist (v)", ipa: "/hɔɪst/", meaning: "kéo lên, giơ lên ('oi' đọc /ɔɪ/)." },
+          { word: "choir (n)", ipa: "/kwaɪər/", meaning: "dàn hợp xướng ('oi' đọc /aɪ/)." },
+          { word: "voice (n)", ipa: "/vɔɪs/", meaning: "giọng nói ('oi' đọc /ɔɪ/)." }
+        ],
+        why: "Phần gạch chân ở <b>choir</b> phát âm đặc biệt là âm [ /aɪ/ ] (/kwaɪər/), trong khi 3 từ còn lại cụm 'oi' phát âm là nguyên âm đôi [ /ɔɪ/ ]."
+      },
+      {
+        section: "Exercise 1. Choose the word that has the underlined part pronounced differently from the others.",
+        id: 5,
+        instruction: "Chọn từ có phần gạch chân phát âm khác với các từ còn lại.",
+        headerWords: [
+          { text: "end<u>u</u>re", raw: "endure" },
+          { text: "f<u>u</u>ry", raw: "fury" },
+          { text: "c<u>u</u>re", raw: "cure" },
+          { text: "b<u>u</u>ry", raw: "bury" }
+        ],
+        choices: [
+          { text: "A. end<u>u</u>re", raw: "endure" },
+          { text: "B. f<u>u</u>ry", raw: "fury" },
+          { text: "C. c<u>u</u>re", raw: "cure" },
+          { text: "D. b<u>u</u>ry", raw: "bury" }
+        ],
+        correctRaw: "bury",
+        analysis: [
+          { word: "endure (v)", ipa: "/ɪnˈdjʊər/", meaning: "chịu đựng ('u' đọc /jʊər/)." },
+          { word: "fury (n)", ipa: "/ˈfjʊə.ri/", meaning: "cơn giận dữ ('u' đọc /jʊə/)." },
+          { word: "cure (v/n)", ipa: "/kjʊər/", meaning: "chữa trị ('u' đọc /jʊər/)." },
+          { word: "bury (v)", ipa: "/ˈber.i/", meaning: "chôn cất ('u' phát âm đặc biệt là /e/)." }
+        ],
+        why: "Phần gạch chân ở <b>bury</b> phát âm đặc biệt là nguyên âm ngắn [ /e/ ], trong khi 3 từ còn lại chữ <i>u</i> đều phát âm chứa âm [ /jʊə/ ]."
+      },
+      {
+        section: "Exercise 1. Choose the word that has the underlined part pronounced differently from the others.",
+        id: 6,
+        instruction: "Chọn từ có phần gạch chân phát âm khác với các từ còn lại.",
+        headerWords: [
+          { text: "ch<u>oo</u>se", raw: "choose" },
+          { text: "c<u>oo</u>l", raw: "cool" },
+          { text: "g<u>oo</u>d", raw: "good" },
+          { text: "t<u>oo</u>l", raw: "tool" }
+        ],
+        choices: [
+          { text: "A. ch<u>oo</u>se", raw: "choose" },
+          { text: "B. c<u>oo</u>l", raw: "cool" },
+          { text: "C. g<u>oo</u>d", raw: "good" },
+          { text: "D. t<u>oo</u>l", raw: "tool" }
+        ],
+        correctRaw: "good",
+        analysis: [
+          { word: "choose (v)", ipa: "/tʃuːz/", meaning: "lựa chọn ('oo' đọc /uː/)." },
+          { word: "cool (adj)", ipa: "/kuːl/", meaning: "mát mẻ, ngầu ('oo' đọc /uː/)." },
+          { word: "good (adj)", ipa: "/ɡʊd/", meaning: "tốt, giỏi ('oo' đọc /ʊ/)." },
+          { word: "tool (n)", ipa: "/tuːl/", meaning: "dụng cụ, công cụ ('oo' đọc /uː/)." }
+        ],
+        why: "Phần gạch chân ở <b>good</b> phát âm là nguyên âm ngắn [ /ʊ/ ], trong khi 3 từ còn lại cụm 'oo' đều phát âm là nguyên âm kéo dài [ /uː/ ]."
+      },
+      {
+        section: "Exercise 1. Choose the word that has the underlined part pronounced differently from the others.",
+        id: 7,
+        instruction: "Chọn từ có phần gạch chân phát âm khác với các từ còn lại.",
+        headerWords: [
+          { text: "J<u>u</u>ne", raw: "June" },
+          { text: "b<u>u</u>ll", raw: "bull" },
+          { text: "tr<u>u</u>th", raw: "truth" },
+          { text: "fl<u>u</u>", raw: "flu" }
+        ],
+        choices: [
+          { text: "A. J<u>u</u>ne", raw: "June" },
+          { text: "B. b<u>u</u>ll", raw: "bull" },
+          { text: "C. tr<u>u</u>th", raw: "truth" },
+          { text: "D. fl<u>u</u>", raw: "flu" }
+        ],
+        correctRaw: "bull",
+        analysis: [
+          { word: "June (n)", ipa: "/dʒuːn/", meaning: "Tháng 6 ('u' đọc /uː/)." },
+          { word: "bull (n)", ipa: "/bʊl/", meaning: "con bò đực ('u' đọc /ʊ/)." },
+          { word: "truth (n)", ipa: "/truːθ/", meaning: "sự thật ('u' đọc /uː/)." },
+          { word: "flu (n)", ipa: "/fluː/", meaning: "bệnh cúm ('u' đọc /uː/)." }
+        ],
+        why: "Phần gạch chân ở <b>bull</b> phát âm là nguyên âm ngắn [ /ʊ/ ], trong khi 3 từ còn lại chữ <i>u</i> phát âm là nguyên âm dài [ /uː/ ]."
+      },
+      {
+        section: "Exercise 1. Choose the word that has the underlined part pronounced differently from the others.",
+        id: 8,
+        instruction: "Chọn từ có phần gạch chân phát âm khác với các từ còn lại.",
+        headerWords: [
+          { text: "w<u>o</u>man", raw: "woman" },
+          { text: "wh<u>o</u>", raw: "who" },
+          { text: "m<u>o</u>ve", raw: "move" },
+          { text: "l<u>o</u>se", raw: "lose" }
+        ],
+        choices: [
+          { text: "A. w<u>o</u>man", raw: "woman" },
+          { text: "B. wh<u>o</u>", raw: "who" },
+          { text: "C. m<u>o</u>ve", raw: "move" },
+          { text: "D. l<u>o</u>se", raw: "lose" }
+        ],
+        correctRaw: "woman",
+        analysis: [
+          { word: "woman (n)", ipa: "/ˈwʊm.ən/", meaning: "người phụ nữ ('o' đọc /ʊ/)." },
+          { word: "who (pron)", ipa: "/huː/", meaning: "ai ('o' đọc /uː/)." },
+          { word: "move (v)", ipa: "/muːv/", meaning: "di chuyển ('o' đọc /uː/)." },
+          { word: "lose (v)", ipa: "/luːz/", meaning: "thua, đánh mất ('o' đọc /uː/)." }
+        ],
+        why: "Phần gạch chân ở <b>woman</b> phát âm là nguyên âm ngắn [ /ʊ/ ], trong khi ở 3 từ còn lại chữ <i>o</i> phát âm là nguyên âm dài [ /uː/ ]."
+      },
+      {
+        section: "Exercise 1. Choose the word that has the underlined part pronounced differently from the others.",
+        id: 9,
+        instruction: "Chọn từ có phần gạch chân phát âm khác với các từ còn lại.",
+        headerWords: [
+          { text: "p<u>u</u>dding", raw: "pudding" },
+          { text: "p<u>u</u>sh", raw: "push" },
+          { text: "c<u>u</u>shion", raw: "cushion" },
+          { text: "inc<u>lu</u>de", raw: "include" }
+        ],
+        choices: [
+          { text: "A. p<u>u</u>dding", raw: "pudding" },
+          { text: "B. p<u>u</u>sh", raw: "push" },
+          { text: "C. c<u>u</u>shion", raw: "cushion" },
+          { text: "D. inc<u>lu</u>de", raw: "include" }
+        ],
+        correctRaw: "include",
+        analysis: [
+          { word: "pudding (n)", ipa: "/ˈpʊd.ɪŋ/", meaning: "bánh món tráng miệng ('u' đọc /ʊ/)." },
+          { word: "push (v)", ipa: "/pʊʃ/", meaning: "đẩy ('u' đọc /ʊ/)." },
+          { word: "cushion (n)", ipa: "/ˈkʊʃ.ən/", meaning: "gối đệm ('u' đọc /ʊ/)." },
+          { word: "include (v)", ipa: "/ɪnˈkluːd/", meaning: "bao gồm ('u' đọc /uː/)." }
+        ],
+        why: "Phần gạch chân ở <b>include</b> phát âm là nguyên âm kéo dài [ /uː/ ], trong khi 3 từ còn lại chữ <i>u</i> phát âm là nguyên âm ngắn [ /ʊ/ ]."
+      },
+      {
+        section: "Exercise 1. Choose the word that has the underlined part pronounced differently from the others.",
+        id: 10,
+        instruction: "Chọn từ có phần gạch chân phát âm khác với các từ còn lại.",
+        headerWords: [
+          { text: "w<u>oo</u>d", raw: "wood" },
+          { text: "m<u>oo</u>n", raw: "moon" },
+          { text: "s<u>oo</u>n", raw: "soon" },
+          { text: "l<u>oo</u>se", raw: "loose" }
+        ],
+        choices: [
+          { text: "A. w<u>oo</u>d", raw: "wood" },
+          { text: "B. m<u>oo</u>n", raw: "moon" },
+          { text: "C. s<u>oo</u>n", raw: "soon" },
+          { text: "D. l<u>oo</u>se", raw: "loose" }
+        ],
+        correctRaw: "wood",
+        analysis: [
+          { word: "wood (n)", ipa: "/wʊd/", meaning: "gỗ ('oo' đọc /ʊ/)." },
+          { word: "moon (n)", ipa: "/muːn/", meaning: "mặt trăng ('oo' đọc /uː/)." },
+          { word: "soon (adv)", ipa: "/suːn/", meaning: "sớm ('oo' đọc /uː/)." },
+          { word: "loose (adj)", ipa: "/luːs/", meaning: "lỏng lẻo ('oo' đọc /uː/)." }
+        ],
+        why: "Phần gạch chân ở <b>wood</b> phát âm là nguyên âm ngắn [ /ʊ/ ], trong khi 3 từ còn lại cụm 'oo' đều phát âm là nguyên âm dài [ /uː/ ]."
+      },
+      {
+        section: "Exercise 1. Choose the word that has the underlined part pronounced differently from the others.",
+        id: 11,
+        instruction: "Chọn từ có phần gạch chân phát âm khác với các từ còn lại.",
+        headerWords: [
+          { text: "a<u>c</u>tivity", raw: "activity" },
+          { text: "si<u>c</u>k", raw: "sick" },
+          { text: "thin<u>k</u>", raw: "think" },
+          { text: "<u>c</u>ity", raw: "city" }
+        ],
+        choices: [
+          { text: "A. a<u>c</u>tivity", raw: "activity" },
+          { text: "B. si<u>c</u>k", raw: "sick" },
+          { text: "C. thin<u>k</u>", raw: "think" },
+          { text: "D. <u>c</u>ity", raw: "city" }
+        ],
+        correctRaw: "city",
+        analysis: [
+          { word: "activity (n)", ipa: "/ækˈtɪv.ə.ti/", meaning: "hoạt động ('c' đọc /k/)." },
+          { word: "sick (adj)", ipa: "/sɪk/", meaning: "ốm đau ('ck' đọc /k/)." },
+          { word: "think (v)", ipa: "/θɪŋk/", meaning: "suy nghĩ ('k' đọc /k/)." },
+          { word: "city (n)", ipa: "/ˈsɪt.i/", meaning: "thành phố ('c' đứng trước 'i' đọc /s/)." }
+        ],
+        why: "Phần gạch chân ở <b>city</b> phát âm là âm vô thanh [ /s/ ], trong khi ở 3 từ còn lại đều có âm [ /k/ ].<br><span class='tip-tag'>💡 Quy tắc:</span> Chữ 'c' đứng trước e, i, y luôn phát âm là /s/."
+      },
+      {
+        section: "Exercise 1. Choose the word that has the underlined part pronounced differently from the others.",
+        id: 12,
+        instruction: "Chọn từ có phần gạch chân phát âm khác với các từ còn lại.",
+        headerWords: [
+          { text: "b<u>u</u>sy", raw: "busy" },
+          { text: "pict<u>u</u>resque", raw: "picturesque" },
+          { text: "s<u>u</u>pport", raw: "support" },
+          { text: "camp<u>u</u>s", raw: "campus" }
+        ],
+        choices: [
+          { text: "A. b<u>u</u>sy", raw: "busy" },
+          { text: "B. pict<u>u</u>resque", raw: "picturesque" },
+          { text: "C. s<u>u</u>pport", raw: "support" },
+          { text: "D. camp<u>u</u>s", raw: "campus" }
+        ],
+        correctRaw: "busy",
+        analysis: [
+          { word: "busy (adj)", ipa: "/ˈbɪz.i/", meaning: "bận rộn ('u' đọc /ɪ/)." },
+          { word: "picturesque (adj)", ipa: "/ˌpɪk.tʃərˈesk/", meaning: "đẹp như tranh ('u' đọc /ə/)." },
+          { word: "support (v/n)", ipa: "/səˈpɔːt/", meaning: "ủng hộ, hỗ trợ ('u' đọc /ə/)." },
+          { word: "campus (n)", ipa: "/ˈkæm.pəs/", meaning: "khuôn viên trường ('u' đọc /ə/)." }
+        ],
+        why: "Phần gạch chân ở <b>busy</b> phát âm đặc biệt là nguyên âm ngắn [ /ɪ/ ], trong khi ở 3 từ còn lại chữ <i>u</i> không mang trọng âm nên đọc là âm Schwa [ /ə/ ]."
+      },
+      {
+        section: "Exercise 1. Choose the word that has the underlined part pronounced differently from the others.",
+        id: 13,
+        instruction: "Chọn từ có phần gạch chân phát âm khác với các từ còn lại.",
+        headerWords: [
+          { text: "or<u>a</u>nge", raw: "orange" },
+          { text: "vill<u>a</u>ge", raw: "village" },
+          { text: "buff<u>a</u>lo", raw: "buffalo" },
+          { text: "cabb<u>a</u>ge", raw: "cabbage" }
+        ],
+        choices: [
+          { text: "A. or<u>a</u>nge", raw: "orange" },
+          { text: "B. vill<u>a</u>ge", raw: "village" },
+          { text: "C. buff<u>a</u>lo", raw: "buffalo" },
+          { text: "D. cabb<u>a</u>ge", raw: "cabbage" }
+        ],
+        correctRaw: "buffalo",
+        analysis: [
+          { word: "orange (n)", ipa: "/ˈɒr.ɪndʒ/", meaning: "quả cam ('a' đọc /ɪ/)." },
+          { word: "village (n)", ipa: "/ˈvɪl.ɪdʒ/", meaning: "ngôi làng ('a' đọc /ɪ/)." },
+          { word: "buffalo (n)", ipa: "/ˈbʌf.ə.ləʊ/", meaning: "con trâu ('a' đọc /ə/)." },
+          { word: "cabbage (n)", ipa: "/ˈkæb.ɪdʒ/", meaning: "bắp cải ('a' đọc /ɪ/)." }
+        ],
+        why: "Phần gạch chân ở <b>buffalo</b> phát âm là âm Schwa [ /ə/ ], trong khi 3 từ còn lại đuôi '-age' hoặc '-ange' phát âm là [ /ɪ/ ]."
+      },
+      {
+        section: "Exercise 1. Choose the word that has the underlined part pronounced differently from the others.",
+        id: 14,
+        instruction: "Chọn từ có phần gạch chân phát âm khác với các từ còn lại.",
+        headerWords: [
+          { text: "beg<u>i</u>n", raw: "begin" },
+          { text: "wom<u>e</u>n", raw: "women" },
+          { text: "harv<u>e</u>st", raw: "harvest" },
+          { text: "entert<u>ai</u>nment", raw: "entertainment" }
+        ],
+        choices: [
+          { text: "A. beg<u>i</u>n", raw: "begin" },
+          { text: "B. wom<u>e</u>n", raw: "women" },
+          { text: "C. harv<u>e</u>st", raw: "harvest" },
+          { text: "D. entert<u>ai</u>nment", raw: "entertainment" }
+        ],
+        correctRaw: "entertainment",
+        analysis: [
+          { word: "begin (v)", ipa: "/bɪˈɡɪn/", meaning: "bắt đầu ('i' đọc /ɪ/)." },
+          { word: "women (n-plural)", ipa: "/ˈwɪm.ɪn/", meaning: "những người phụ nữ ('e' đọc /ɪ/)." },
+          { word: "harvest (n/v)", ipa: "/ˈhɑː.vɪst/", meaning: "thu hoạch ('e' đọc /ɪ/)." },
+          { word: "entertainment (n)", ipa: "/ˌen.təˈteɪn.mənt/", meaning: "sự giải trí ('ai' đọc /eɪ/)." }
+        ],
+        why: "Phần gạch chân ở <b>entertainment</b> phát âm là nguyên âm đôi [ /eɪ/ ], trong khi 3 từ còn lại phát âm là âm ngắn [ /ɪ/ ]."
+      },
+      {
+        section: "Exercise 1. Choose the word that has the underlined part pronounced differently from the others.",
+        id: 15,
+        instruction: "Chọn từ có phần gạch chân phát âm khác với các từ còn lại.",
+        headerWords: [
+          { text: "p<u>o</u>lice", raw: "police" },
+          { text: "c<u>o</u>ver", raw: "cover" },
+          { text: "c<u>o</u>llect", raw: "collect" },
+          { text: "c<u>o</u>mbine", raw: "combine" }
+        ],
+        choices: [
+          { text: "A. p<u>o</u>lice", raw: "police" },
+          { text: "B. c<u>o</u>ver", raw: "cover" },
+          { text: "C. c<u>o</u>llect", raw: "collect" },
+          { text: "D. c<u>o</u>mbine", raw: "combine" }
+        ],
+        correctRaw: "cover",
+        analysis: [
+          { word: "police (n)", ipa: "/pəˈliːs/", meaning: "cảnh sát ('o' đọc /ə/)." },
+          { word: "cover (v/n)", ipa: "/ˈkʌv.ər/", meaning: "che phủ, bao bọc ('o' đọc /ʌ/)." },
+          { word: "collect (v)", ipa: "/kəˈlekt/", meaning: "sưu tầm, thu gom ('o' đọc /ə/)." },
+          { word: "combine (v)", ipa: "/kəmˈbaɪn/", meaning: "kết hợp ('o' đọc /ə/)." }
+        ],
+        why: "Phần gạch chân ở <b>cover</b> mang trọng âm phát âm là nguyên âm [ /ʌ/ ], trong khi ở 3 từ còn lại chữ <i>o</i> nằm ở vị trí không mang trọng âm nên đọc là [ /ə/ ]."
+      },
+      {
+        section: "Exercise 1. Choose the word that has the underlined part pronounced differently from the others.",
+        id: 16,
+        instruction: "Chọn từ có phần gạch chân phát âm khác với các từ còn lại.",
+        headerWords: [
+          { text: "ch<u>oo</u>se", raw: "choose" },
+          { text: "l<u>oo</u>k", raw: "look" },
+          { text: "sp<u>oo</u>n", raw: "spoon" },
+          { text: "f<u>oo</u>d", raw: "food" }
+        ],
+        choices: [
+          { text: "A. ch<u>oo</u>se", raw: "choose" },
+          { text: "B. l<u>oo</u>k", raw: "look" },
+          { text: "C. sp<u>oo</u>n", raw: "spoon" },
+          { text: "D. f<u>oo</u>d", raw: "food" }
+        ],
+        correctRaw: "look",
+        analysis: [
+          { word: "choose (v)", ipa: "/tʃuːz/", meaning: "chọn lựa ('oo' đọc /uː/)." },
+          { word: "look (v)", ipa: "/lʊk/", meaning: "nhìn, xem ('oo' đọc /ʊ/)." },
+          { word: "spoon (n)", ipa: "/spuːn/", meaning: "cái thìa, muỗng ('oo' đọc /uː/)." },
+          { word: "food (n)", ipa: "/fuːd/", meaning: "thức ăn, thực phẩm ('oo' đọc /uː/)." }
+        ],
+        why: "Phần gạch chân ở <b>look</b> phát âm là nguyên âm ngắn [ /ʊ/ ], trong khi 3 từ còn lại cụm 'oo' phát âm là nguyên âm kéo dài [ /uː/ ]."
+      },
+      {
+        section: "Exercise 1. Choose the word that has the underlined part pronounced differently from the others.",
+        id: 17,
+        instruction: "Chọn từ có phần gạch chân phát âm khác với các từ còn lại.",
+        headerWords: [
+          { text: "tr<u>u</u>th", raw: "truth" },
+          { text: "J<u>u</u>ne", raw: "June" },
+          { text: "c<u>u</u>shion", raw: "cushion" },
+          { text: "concl<u>u</u>sion", raw: "conclusion" }
+        ],
+        choices: [
+          { text: "A. tr<u>u</u>th", raw: "truth" },
+          { text: "B. J<u>u</u>ne", raw: "June" },
+          { text: "C. c<u>u</u>shion", raw: "cushion" },
+          { text: "D. concl<u>u</u>sion", raw: "conclusion" }
+        ],
+        correctRaw: "cushion",
+        analysis: [
+          { word: "truth (n)", ipa: "/truːθ/", meaning: "sự thật ('u' đọc /uː/)." },
+          { word: "June (n)", ipa: "/dʒuːn/", meaning: "Tháng 6 ('u' đọc /uː/)." },
+          { word: "cushion (n)", ipa: "/ˈkʊʃ.ən/", meaning: "gối đệm ('u' đọc /ʊ/)." },
+          { word: "conclusion (n)", ipa: "/kənˈkluː.ʒən/", meaning: "kết luận ('u' đọc /uː/)." }
+        ],
+        why: "Phần gạch chân ở <b>cushion</b> phát âm là nguyên âm ngắn [ /ʊ/ ], trong khi ở 3 từ còn lại chữ <i>u</i> phát âm là nguyên âm kéo dài [ /uː/ ]."
+      },
+      {
+        section: "Exercise 1. Choose the word that has the underlined part pronounced differently from the others.",
+        id: 18,
+        instruction: "Chọn từ có phần gạch chân phát âm khác với các từ còn lại.",
+        headerWords: [
+          { text: "<u>a</u>gain", raw: "again" },
+          { text: "comp<u>a</u>ny", raw: "company" },
+          { text: "wom<u>a</u>n", raw: "woman" },
+          { text: "vill<u>a</u>ger", raw: "villager" }
+        ],
+        choices: [
+          { text: "A. <u>a</u>gain", raw: "again" },
+          { text: "B. comp<u>a</u>ny", raw: "company" },
+          { text: "C. wom<u>a</u>n", raw: "woman" },
+          { text: "D. vill<u>a</u>ger", raw: "villager" }
+        ],
+        correctRaw: "villager",
+        analysis: [
+          { word: "again (adv)", ipa: "/əˈɡen/", meaning: "lại một lần nữa ('a' đọc /ə/)." },
+          { word: "company (n)", ipa: "/ˈkʌm.pə.ni/", meaning: "công ty ('a' đọc /ə/)." },
+          { word: "woman (n)", ipa: "/ˈwʊm.ən/", meaning: "người phụ nữ ('a' đọc /ə/)." },
+          { word: "villager (n)", ipa: "/ˈvɪl.ɪ.dʒər/", meaning: "dân làng ('a' đọc /ɪ/)." }
+        ],
+        why: "Phần gạch chân ở <b>villager</b> phát âm là âm ngắn [ /ɪ/ ], trong khi ở 3 từ còn lại chữ <i>a</i> phát âm là âm Schwa [ /ə/ ]."
+      },
+      {
+        section: "Exercise 1. Choose the word that has the underlined part pronounced differently from the others.",
+        id: 19,
+        instruction: "Chọn từ có phần gạch chân phát âm khác với các từ còn lại.",
+        headerWords: [
+          { text: "mix<u>ture</u>", raw: "mixture" },
+          { text: "lei<u>sure</u>", raw: "leisure" },
+          { text: "l<u>ure</u>", raw: "lure" },
+          { text: "lec<u>ture</u>", raw: "lecture" }
+        ],
+        choices: [
+          { text: "A. mix<u>ture</u>", raw: "mixture" },
+          { text: "B. lei<u>sure</u>", raw: "leisure" },
+          { text: "C. l<u>ure</u>", raw: "lure" },
+          { text: "D. lec<u>ture</u>", raw: "lecture" }
+        ],
+        correctRaw: "lure",
+        analysis: [
+          { word: "mixture (n)", ipa: "/ˈmɪks.tʃər/", meaning: "hỗn hợp (đuôi '-ture' không trọng âm đọc /tʃər/)." },
+          { word: "leisure (n)", ipa: "/ˈleʒ.ər/", meaning: "thời gian rảnh rỗi (đuôi '-sure' không trọng âm đọc /ʒər/)." },
+          { word: "lure (v/n)", ipa: "/lʊər/", meaning: "dụ dỗ, cám dỗ (mang trọng âm phát âm nguyên âm dài /lʊər/)." },
+          { word: "lecture (n/v)", ipa: "/ˈlek.tʃər/", meaning: "bài diễn thuyết (đuôi '-ture' không trọng âm đọc /tʃər/)." }
+        ],
+        why: "Phần gạch chân ở <b>lure</b> mang trọng âm phát âm là [ /lʊər/ ], trong khi ở 3 từ còn lại phần gạch chân '-ure' không mang trọng âm nên phát âm nhẹ chứa âm Schwa [ /ər/ ]."
+      },
+      {
+        section: "Exercise 1. Choose the word that has the underlined part pronounced differently from the others.",
+        id: 20,
+        instruction: "Chọn từ có phần gạch chân phát âm khác với các từ còn lại.",
+        headerWords: [
+          { text: "ch<u>oi</u>ce", raw: "choice" },
+          { text: "j<u>oi</u>n", raw: "join" },
+          { text: "g<u>oi</u>ng", raw: "going" },
+          { text: "n<u>oi</u>se", raw: "noise" }
+        ],
+        choices: [
+          { text: "A. ch<u>oi</u>ce", raw: "choice" },
+          { text: "B. j<u>oi</u>n", raw: "join" },
+          { text: "C. g<u>oi</u>ng", raw: "going" },
+          { text: "D. n<u>oi</u>se", raw: "noise" }
+        ],
+        correctRaw: "going",
+        analysis: [
+          { word: "choice (n)", ipa: "/tʃɔɪs/", meaning: "sự lựa chọn ('oi' đọc /ɔɪ/)." },
+          { word: "join (v)", ipa: "/dʒɔɪn/", meaning: "tham gia ('oi' đọc /ɔɪ/)." },
+          { word: "going (v-ing)", ipa: "/ˈɡəʊ.ɪŋ/", meaning: "đang đi (tách thành hai âm /əʊ.ɪ/)." },
+          { word: "noise (n)", ipa: "/nɔɪz/", meaning: "tiếng ồn ('oi' đọc /ɔɪ/)." }
+        ],
+        why: "Phần gạch chân ở <b>going</b> phát âm tách ra là [ /əʊ.ɪ/ ], trong khi 3 từ còn lại cụm 'oi' phát âm là nguyên âm đôi [ /ɔɪ/ ]."
+      },
+
+      // EXERCISE 2: STRESS (20 Questions)
+      {
+        section: "Exercise 2. Choose the word A, B, C, or D whose main stress is different from the others in the group.",
+        id: 21,
+        instruction: "Chọn từ có vị trí trọng âm khác với các từ còn lại.",
+        headerWords: [
+          { text: "relaxing", raw: "relaxing" },
+          { text: "traveling", raw: "traveling" },
+          { text: "visiting", raw: "visiting" },
+          { text: "listening", raw: "listening" }
+        ],
+        choices: [
+          { text: "A. relaxing", raw: "relaxing" },
+          { text: "B. traveling", raw: "traveling" },
+          { text: "C. visiting", raw: "visiting" },
+          { text: "D. listening", raw: "listening" }
+        ],
+        correctRaw: "relaxing",
+        analysis: [
+          { word: "relaxing (adj)", ipa: "/rɪˈlæk.sɪŋ/", meaning: "thư giãn (trọng âm âm tiết 2)." },
+          { word: "traveling (v-ing)", ipa: "/ˈtræv.əl.ɪŋ/", meaning: "đi du lịch (trọng âm âm tiết 1)." },
+          { word: "visiting (v-ing)", ipa: "/ˈvɪz.ɪ.tɪŋ/", meaning: "đi thăm (trọng âm âm tiết 1)." },
+          { word: "listening (v-ing)", ipa: "/ˈlɪs.ən.ɪŋ/", meaning: "lắng nghe (trọng âm âm tiết 1)." }
+        ],
+        why: "Từ <b>relaxing</b> có trọng âm rơi vào âm tiết thứ 2, trong khi 3 từ còn lại đều có trọng âm rơi vào âm tiết thứ 1."
+      },
+      {
+        section: "Exercise 2. Choose the word A, B, C, or D whose main stress is different from the others in the group.",
+        id: 22,
+        instruction: "Chọn từ có vị trí trọng âm khác với các từ còn lại.",
+        headerWords: [
+          { text: "dislike", raw: "dislike" },
+          { text: "detest", raw: "detest" },
+          { text: "fancy", raw: "fancy" },
+          { text: "prefer", raw: "prefer" }
+        ],
+        choices: [
+          { text: "A. dislike", raw: "dislike" },
+          { text: "B. detest", raw: "detest" },
+          { text: "C. fancy", raw: "fancy" },
+          { text: "D. prefer", raw: "prefer" }
+        ],
+        correctRaw: "fancy",
+        analysis: [
+          { word: "dislike (v)", ipa: "/dɪsˈlaɪk/", meaning: "không thích (trọng âm âm tiết 2)." },
+          { word: "detest (v)", ipa: "/dɪˈtest/", meaning: "ghét bỏ (trọng âm âm tiết 2)." },
+          { word: "fancy (v/adj)", ipa: "/ˈfæn.si/", meaning: "yêu thích, sang trọng (trọng âm âm tiết 1)." },
+          { word: "prefer (v)", ipa: "/prɪˈfɜːr/", meaning: "thích hơn (trọng âm âm tiết 2)." }
+        ],
+        why: "Từ <b>fancy</b> có trọng âm rơi vào âm tiết thứ 1, trong khi 3 động từ còn lại đều có trọng âm rơi vào âm tiết thứ 2."
+      },
+      {
+        section: "Exercise 2. Choose the word A, B, C, or D whose main stress is different from the others in the group.",
+        id: 23,
+        instruction: "Chọn từ có vị trí trọng âm khác với các từ còn lại.",
+        headerWords: [
+          { text: "library", raw: "library" },
+          { text: "museum", raw: "museum" },
+          { text: "melody", raw: "melody" },
+          { text: "favourite", raw: "favourite" }
+        ],
+        choices: [
+          { text: "A. library", raw: "library" },
+          { text: "B. museum", raw: "museum" },
+          { text: "C. melody", raw: "melody" },
+          { text: "D. favourite", raw: "favourite" }
+        ],
+        correctRaw: "museum",
+        analysis: [
+          { word: "library (n)", ipa: "/ˈlaɪ.brər.i/", meaning: "thư viện (trọng âm âm tiết 1)." },
+          { word: "museum (n)", ipa: "/mjuːˈziː.əm/", meaning: "bảo tàng (trọng âm âm tiết 2)." },
+          { word: "melody (n)", ipa: "/ˈmel.ə.di/", meaning: "giai điệu (trọng âm âm tiết 1)." },
+          { word: "favourite (adj/n)", ipa: "/ˈfeɪ.vər.ət/", meaning: "yêu thích (trọng âm âm tiết 1)." }
+        ],
+        why: "Từ <b>museum</b> có trọng âm rơi vào âm tiết thứ 2, trong khi 3 từ còn lại đều có trọng âm rơi vào âm tiết thứ 1."
+      },
+      {
+        section: "Exercise 2. Choose the word A, B, C, or D whose main stress is different from the others in the group.",
+        id: 24,
+        instruction: "Chọn từ có vị trí trọng âm khác với các từ còn lại.",
+        headerWords: [
+          { text: "protection", raw: "protection" },
+          { text: "addicted", raw: "addicted" },
+          { text: "computer", raw: "computer" },
+          { text: "goldfish", raw: "goldfish" }
+        ],
+        choices: [
+          { text: "A. protection", raw: "protection" },
+          { text: "B. addicted", raw: "addicted" },
+          { text: "C. computer", raw: "computer" },
+          { text: "D. goldfish", raw: "goldfish" }
+        ],
+        correctRaw: "goldfish",
+        analysis: [
+          { word: "protection (n)", ipa: "/prəˈtek.ʃən/", meaning: "sự bảo vệ (trọng âm âm tiết 2)." },
+          { word: "addicted (adj)", ipa: "/əˈdɪk.tɪd/", meaning: "nghiện, say mê (trọng âm âm tiết 2)." },
+          { word: "computer (n)", ipa: "/kəmˈpjuː.tər/", meaning: "máy tính (trọng âm âm tiết 2)." },
+          { word: "goldfish (n)", ipa: "/ˈɡəʊld.fɪʃ/", meaning: "con cá vàng (danh từ ghép, trọng âm âm tiết 1)." }
+        ],
+        why: "Từ <b>goldfish</b> có trọng âm rơi vào âm tiết thứ 1, trong khi 3 từ còn lại đều có trọng âm rơi vào âm tiết thứ 2."
+      },
+      {
+        section: "Exercise 2. Choose the word A, B, C, or D whose main stress is different from the others in the group.",
+        id: 25,
+        instruction: "Chọn từ có vị trí trọng âm khác với các từ còn lại.",
+        headerWords: [
+          { text: "volleyball", raw: "volleyball" },
+          { text: "weather", raw: "weather" },
+          { text: "winter", raw: "winter" },
+          { text: "vacation", raw: "vacation" }
+        ],
+        choices: [
+          { text: "A. volleyball", raw: "volleyball" },
+          { text: "B. weather", raw: "weather" },
+          { text: "C. winter", raw: "winter" },
+          { text: "D. vacation", raw: "vacation" }
+        ],
+        correctRaw: "vacation",
+        analysis: [
+          { word: "volleyball (n)", ipa: "/ˈvɒl.i.bɔːl/", meaning: "môn bóng chuyền (trọng âm âm tiết 1)." },
+          { word: "weather (n)", ipa: "/ˈweð.ər/", meaning: "thời tiết (trọng âm âm tiết 1)." },
+          { word: "winter (n)", ipa: "/ˈwɪn.tər/", meaning: "mùa đông (trọng âm âm tiết 1)." },
+          { word: "vacation (n)", ipa: "/vəˈkeɪ.ʃən/", meaning: "kỳ nghỉ (trọng âm âm tiết 2)." }
+        ],
+        why: "Từ <b>vacation</b> có đuôi <b>-tion</b> nên trọng âm chính rơi vào âm tiết ngay trước nó (âm tiết thứ 2), trong khi 3 từ còn lại đều có trọng âm rơi vào âm tiết thứ 1."
+      },
+      {
+        section: "Exercise 2. Choose the word A, B, C, or D whose main stress is different from the others in the group.",
+        id: 26,
+        instruction: "Chọn từ có vị trí trọng âm khác với các từ còn lại.",
+        headerWords: [
+          { text: "climbing", raw: "climbing" },
+          { text: "canoeing", raw: "canoeing" },
+          { text: "cricket", raw: "cricket" },
+          { text: "cycling", raw: "cycling" }
+        ],
+        choices: [
+          { text: "A. climbing", raw: "climbing" },
+          { text: "B. canoeing", raw: "canoeing" },
+          { text: "C. cricket", raw: "cricket" },
+          { text: "D. cycling", raw: "cycling" }
+        ],
+        correctRaw: "canoeing",
+        analysis: [
+          { word: "climbing (n/v-ing)", ipa: "/ˈklaɪ.mɪŋ/", meaning: "môn leo núi (trọng âm âm tiết 1)." },
+          { word: "canoeing (n/v-ing)", ipa: "/kəˈnuː.ɪŋ/", meaning: "chèo thuyền xuồng (trọng âm âm tiết 2)." },
+          { word: "cricket (n)", ipa: "/ˈkrɪk.ɪt/", meaning: "môn dế mèn/cricket (trọng âm âm tiết 1)." },
+          { word: "cycling (n/v-ing)", ipa: "/ˈsaɪ.klɪŋ/", meaning: "môn đi xe đạp (trọng âm âm tiết 1)." }
+        ],
+        why: "Từ <b>canoeing</b> có trọng âm rơi vào âm tiết thứ 2, trong khi 3 từ còn lại đều có trọng âm rơi vào âm tiết thứ 1."
+      },
+      {
+        section: "Exercise 2. Choose the word A, B, C, or D whose main stress is different from the others in the group.",
+        id: 27,
+        instruction: "Chọn từ có vị trí trọng âm khác với các từ còn lại.",
+        headerWords: [
+          { text: "computer", raw: "computer" },
+          { text: "protection", raw: "protection" },
+          { text: "volunteer", raw: "volunteer" },
+          { text: "museum", raw: "museum" }
+        ],
+        choices: [
+          { text: "A. computer", raw: "computer" },
+          { text: "B. protection", raw: "protection" },
+          { text: "C. volunteer", raw: "volunteer" },
+          { text: "D. museum", raw: "museum" }
+        ],
+        correctRaw: "volunteer",
+        analysis: [
+          { word: "computer (n)", ipa: "/kəmˈpjuː.tər/", meaning: "máy tính (trọng âm âm tiết 2)." },
+          { word: "protection (n)", ipa: "/prəˈtek.ʃən/", meaning: "sự bảo vệ (trọng âm âm tiết 2)." },
+          { word: "volunteer (n/v)", ipa: "/ˌvɒl.ənˈtɪər/", meaning: "tình nguyện viên (đuôi -eer nhận trọng âm âm tiết 3)." },
+          { word: "museum (n)", ipa: "/mjuːˈziː.əm/", meaning: "bảo tàng (trọng âm âm tiết 2)." }
+        ],
+        why: "Từ <b>volunteer</b> có trọng âm rơi vào âm tiết thứ 3 (đuôi <i>-eer</i> luôn nhận trọng âm), trong khi 3 từ còn lại đều có trọng âm rơi vào âm tiết thứ 2."
+      },
+      {
+        section: "Exercise 2. Choose the word A, B, C, or D whose main stress is different from the others in the group.",
+        id: 28,
+        instruction: "Chọn từ có vị trí trọng âm khác với các từ còn lại.",
+        headerWords: [
+          { text: "adore", raw: "adore" },
+          { text: "enjoy", raw: "enjoy" },
+          { text: "prefer", raw: "prefer" },
+          { text: "listen", raw: "listen" }
+        ],
+        choices: [
+          { text: "A. adore", raw: "adore" },
+          { text: "B. enjoy", raw: "enjoy" },
+          { text: "C. prefer", raw: "prefer" },
+          { text: "D. listen", raw: "listen" }
+        ],
+        correctRaw: "listen",
+        analysis: [
+          { word: "adore (v)", ipa: "/əˈdɔːr/", meaning: "mê mẩn, tôn thờ (trọng âm âm tiết 2)." },
+          { word: "enjoy (v)", ipa: "/ɪnˈdʒɔɪ/", meaning: "thích thú (trọng âm âm tiết 2)." },
+          { word: "prefer (v)", ipa: "/prɪˈfɜːr/", meaning: "thích hơn (trọng âm âm tiết 2)." },
+          { word: "listen (v)", ipa: "/ˈlɪs.ən/", meaning: "lắng nghe (trọng âm âm tiết 1)." }
+        ],
+        why: "Từ <b>listen</b> có trọng âm rơi vào âm tiết thứ 1, trong khi 3 động từ còn lại đều có trọng âm rơi vào âm tiết thứ 2."
+      },
+      {
+        section: "Exercise 2. Choose the word A, B, C, or D whose main stress is different from the others in the group.",
+        id: 29,
+        instruction: "Chọn từ có vị trí trọng âm khác với các từ còn lại.",
+        headerWords: [
+          { text: "especially", raw: "especially" },
+          { text: "community", raw: "community" },
+          { text: "activity", raw: "activity" },
+          { text: "absolutely", raw: "absolutely" }
+        ],
+        choices: [
+          { text: "A. especially", raw: "especially" },
+          { text: "B. community", raw: "community" },
+          { text: "C. activity", raw: "activity" },
+          { text: "D. absolutely", raw: "absolutely" }
+        ],
+        correctRaw: "absolutely",
+        analysis: [
+          { word: "especially (adv)", ipa: "/ɪˈspeʃ.əl.i/", meaning: "đặc biệt là (trọng âm âm tiết 2)." },
+          { word: "community (n)", ipa: "/kəˈmjuː.nə.ti/", meaning: "cộng đồng (trọng âm âm tiết 2)." },
+          { word: "activity (n)", ipa: "/ækˈtɪv.ə.ti/", meaning: "hoạt động (trọng âm âm tiết 2)." },
+          { word: "absolutely (adv)", ipa: "/ˌæb.səˈluːt.li/", meaning: "hoàn toàn (trọng âm chính âm tiết 3 'lute')." }
+        ],
+        why: "Từ <b>absolutely</b> có trọng âm chính rơi vào âm tiết thứ 3, trong khi 3 từ còn lại đều có trọng âm rơi vào âm tiết thứ 2."
+      },
+      {
+        section: "Exercise 2. Choose the word A, B, C, or D whose main stress is different from the others in the group.",
+        id: 30,
+        instruction: "Chọn từ có vị trí trọng âm khác với các từ còn lại.",
+        headerWords: [
+          { text: "skateboard", raw: "skateboard" },
+          { text: "sticker", raw: "sticker" },
+          { text: "adore", raw: "adore" },
+          { text: "leisure", raw: "leisure" }
+        ],
+        choices: [
+          { text: "A. skateboard", raw: "skateboard" },
+          { text: "B. sticker", raw: "sticker" },
+          { text: "C. adore", raw: "adore" },
+          { text: "D. leisure", raw: "leisure" }
+        ],
+        correctRaw: "adore",
+        analysis: [
+          { word: "skateboard (n)", ipa: "/ˈskeɪt.bɔːd/", meaning: "ván trượt (trọng âm âm tiết 1)." },
+          { word: "sticker (n)", ipa: "/ˈstɪk.ər/", meaning: "nhãn dán (trọng âm âm tiết 1)." },
+          { word: "adore (v)", ipa: "/əˈdɔːr/", meaning: "mê mẩn (trọng âm âm tiết 2)." },
+          { word: "leisure (n)", ipa: "/ˈleʒ.ər/", meaning: "thời gian rảnh (trọng âm âm tiết 1)." }
+        ],
+        why: "Từ <b>adore</b> là động từ 2 âm tiết có trọng âm rơi vào âm tiết thứ 2, trong khi 3 từ còn lại đều có trọng âm rơi vào âm tiết thứ 1."
+      },
+      {
+        section: "Exercise 2. Choose the word A, B, C, or D whose main stress is different from the others in the group.",
+        id: 31,
+        instruction: "Chọn từ có vị trí trọng âm khác với các từ còn lại.",
+        headerWords: [
+          { text: "charade", raw: "charade" },
+          { text: "transport", raw: "transport" },
+          { text: "expect", raw: "expect" },
+          { text: "paddy", raw: "paddy" }
+        ],
+        choices: [
+          { text: "A. charade", raw: "charade" },
+          { text: "B. transport", raw: "transport" },
+          { text: "C. expect", raw: "expect" },
+          { text: "D. paddy", raw: "paddy" }
+        ],
+        correctRaw: "paddy",
+        analysis: [
+          { word: "charade (n)", ipa: "/ʃəˈrɑːd/", meaning: "trò chơi đố chữ (trọng âm âm tiết 2)." },
+          { word: "transport (v)", ipa: "/trænˈspɔːt/", meaning: "vận chuyển (động từ có trọng âm âm tiết 2)." },
+          { word: "expect (v)", ipa: "/ɪkˈspekt/", meaning: "chờ đợi, kỳ vọng (trọng âm âm tiết 2)." },
+          { word: "paddy (n)", ipa: "/ˈpæd.i/", meaning: "cánh đồng lúa (trọng âm âm tiết 1)." }
+        ],
+        why: "Từ <b>paddy</b> có trọng âm rơi vào âm tiết thứ 1, trong khi 3 từ còn lại đều có trọng âm rơi vào âm tiết thứ 2."
+      },
+      {
+        section: "Exercise 2. Choose the word A, B, C, or D whose main stress is different from the others in the group.",
+        id: 32,
+        instruction: "Chọn từ có vị trí trọng âm khác với các từ còn lại.",
+        headerWords: [
+          { text: "popular", raw: "popular" },
+          { text: "calculus", raw: "calculus" },
+          { text: "beehive", raw: "beehive" },
+          { text: "disturb", raw: "disturb" }
+        ],
+        choices: [
+          { text: "A. popular", raw: "popular" },
+          { text: "B. calculus", raw: "calculus" },
+          { text: "C. beehive", raw: "beehive" },
+          { text: "D. disturb", raw: "disturb" }
+        ],
+        correctRaw: "disturb",
+        analysis: [
+          { word: "popular (adj)", ipa: "/ˈpɒp.jə.lər/", meaning: "phổ biến (trọng âm âm tiết 1)." },
+          { word: "calculus (n)", ipa: "/ˈkæl.kjə.ləs/", meaning: "phép tính giải tích (trọng âm âm tiết 1)." },
+          { word: "beehive (n)", ipa: "/ˈbiː.haɪv/", meaning: "tổ ong (trọng âm âm tiết 1)." },
+          { word: "disturb (v)", ipa: "/dɪˈstɜːb/", meaning: "làm phiền (trọng âm âm tiết 2)." }
+        ],
+        why: "Từ <b>disturb</b> là động từ 2 âm tiết có trọng âm rơi vào âm tiết thứ 2, trong khi 3 từ còn lại đều có trọng âm rơi vào âm tiết thứ 1."
+      },
+      {
+        section: "Exercise 2. Choose the word A, B, C, or D whose main stress is different from the others in the group.",
+        id: 33,
+        instruction: "Chọn từ có vị trí trọng âm khác với các từ còn lại.",
+        headerWords: [
+          { text: "harvest", raw: "harvest" },
+          { text: "collect", raw: "collect" },
+          { text: "peaceful", raw: "peaceful" },
+          { text: "whisper", raw: "whisper" }
+        ],
+        choices: [
+          { text: "A. harvest", raw: "harvest" },
+          { text: "B. collect", raw: "collect" },
+          { text: "C. peaceful", raw: "peaceful" },
+          { text: "D. whisper", raw: "whisper" }
+        ],
+        correctRaw: "collect",
+        analysis: [
+          { word: "harvest (n/v)", ipa: "/ˈhɑː.vɪst/", meaning: "vụ thu hoạch (trọng âm âm tiết 1)." },
+          { word: "collect (v)", ipa: "/kəˈlekt/", meaning: "thu gom, sưu tầm (trọng âm âm tiết 2)." },
+          { word: "peaceful (adj)", ipa: "/ˈpiːs.fəl/", meaning: "yên bình (trọng âm âm tiết 1)." },
+          { word: "whisper (v/n)", ipa: "/ˈwɪs.pər/", meaning: "nói thì thầm (trọng âm âm tiết 1)." }
+        ],
+        why: "Từ <b>collect</b> là động từ 2 âm tiết có trọng âm rơi vào âm tiết thứ 2, trong khi 3 từ còn lại đều có trọng âm rơi vào âm tiết thứ 1."
+      },
+      {
+        section: "Exercise 2. Choose the word A, B, C, or D whose main stress is different from the others in the group.",
+        id: 34,
+        instruction: "Chọn từ có vị trí trọng âm khác với các từ còn lại.",
+        headerWords: [
+          { text: "opportunity", raw: "opportunity" },
+          { text: "inconvenient", raw: "inconvenient" },
+          { text: "facility", raw: "facility" },
+          { text: "optimistic", raw: "optimistic" }
+        ],
+        choices: [
+          { text: "A. opportunity", raw: "opportunity" },
+          { text: "B. inconvenient", raw: "inconvenient" },
+          { text: "C. facility", raw: "facility" },
+          { text: "D. optimistic", raw: "optimistic" }
+        ],
+        correctRaw: "facility",
+        analysis: [
+          { word: "opportunity (n)", ipa: "/ˌɒp.əˈtʃuː.nə.ti/", meaning: "cơ hội (trọng âm chính âm tiết 3)." },
+          { word: "inconvenient (adj)", ipa: "/ˌɪn.kənˈviː.ni.ənt/", meaning: "bất tiện (trọng âm chính âm tiết 3)." },
+          { word: "facility (n)", ipa: "/fəˈsɪl.ə.ti/", meaning: "cơ sở vật chất (trọng âm âm tiết 2)." },
+          { word: "optimistic (adj)", ipa: "/ˌɒp.tɪˈmɪs.tɪk/", meaning: "lạc quan (trọng âm chính âm tiết 3)." }
+        ],
+        why: "Từ <b>facility</b> có trọng âm chính rơi vào âm tiết thứ 2 (đuôi <i>-ity</i> đứng ngay sau âm tiết nhấn), trong khi 3 từ còn lại đều có trọng âm chính rơi vào âm tiết thứ 3."
+      },
+      {
+        section: "Exercise 2. Choose the word A, B, C, or D whose main stress is different from the others in the group.",
+        id: 35,
+        instruction: "Chọn từ có vị trí trọng âm khác với các từ còn lại.",
+        headerWords: [
+          { text: "activity", raw: "activity" },
+          { text: "traditional", raw: "traditional" },
+          { text: "majority", raw: "majority" },
+          { text: "population", raw: "population" }
+        ],
+        choices: [
+          { text: "A. activity", raw: "activity" },
+          { text: "B. traditional", raw: "traditional" },
+          { text: "C. majority", raw: "majority" },
+          { text: "D. population", raw: "population" }
+        ],
+        correctRaw: "population",
+        analysis: [
+          { word: "activity (n)", ipa: "/ækˈtɪv.ə.ti/", meaning: "hoạt động (trọng âm âm tiết 2)." },
+          { word: "traditional (adj)", ipa: "/trəˈdɪʃ.ən.əl/", meaning: "truyền thống (trọng âm âm tiết 2)." },
+          { word: "majority (n)", ipa: "/məˈdʒɒr.ə.ti/", meaning: "đa số (trọng âm âm tiết 2)." },
+          { word: "population (n)", ipa: "/ˌpɒp.jəˈleɪ.ʃən/", meaning: "dân số (trọng âm chính âm tiết 3)." }
+        ],
+        why: "Từ <b>population</b> có trọng âm chính rơi vào âm tiết thứ 3 (trước đuôi <i>-tion</i>), trong khi 3 từ còn lại đều có trọng âm rơi vào âm tiết thứ 2."
+      },
+      {
+        section: "Exercise 2. Choose the word A, B, C, or D whose main stress is different from the others in the group.",
+        id: 36,
+        instruction: "Chọn từ có vị trí trọng âm khác với các từ còn lại.",
+        headerWords: [
+          { text: "teenager", raw: "teenager" },
+          { text: "enjoyment", raw: "enjoyment" },
+          { text: "concentrate", raw: "concentrate" },
+          { text: "countryside", raw: "countryside" }
+        ],
+        choices: [
+          { text: "A. teenager", raw: "teenager" },
+          { text: "B. enjoyment", raw: "enjoyment" },
+          { text: "C. concentrate", raw: "concentrate" },
+          { text: "D. countryside", raw: "countryside" }
+        ],
+        correctRaw: "enjoyment",
+        analysis: [
+          { word: "teenager (n)", ipa: "/ˈtiːn.eɪ.dʒər/", meaning: "thanh thiếu niên (trọng âm âm tiết 1)." },
+          { word: "enjoyment (n)", ipa: "/ɪnˈdʒɔɪ.mənt/", meaning: "sự thích thú (trọng âm âm tiết 2)." },
+          { word: "concentrate (v)", ipa: "/ˈkɒn.sən.treɪt/", meaning: "tập trung (trọng âm âm tiết 1)." },
+          { word: "countryside (n)", ipa: "/ˈkʌn.tri.saɪd/", meaning: "vùng nông thôn (trọng âm âm tiết 1)." }
+        ],
+        why: "Từ <b>enjoyment</b> có trọng âm rơi vào âm tiết thứ 2, trong khi 3 từ còn lại đều có trọng âm rơi vào âm tiết thứ 1."
+      },
+      {
+        section: "Exercise 2. Choose the word A, B, C, or D whose main stress is different from the others in the group.",
+        id: 37,
+        instruction: "Chọn từ có vị trí trọng âm khác với các từ còn lại.",
+        headerWords: [
+          { text: "connect", raw: "connect" },
+          { text: "advise", raw: "advise" },
+          { text: "focus", raw: "focus" },
+          { text: "discuss", raw: "discuss" }
+        ],
+        choices: [
+          { text: "A. connect", raw: "connect" },
+          { text: "B. advise", raw: "advise" },
+          { text: "C. focus", raw: "focus" },
+          { text: "D. discuss", raw: "discuss" }
+        ],
+        correctRaw: "focus",
+        analysis: [
+          { word: "connect (v)", ipa: "/kəˈnekt/", meaning: "kết nối (trọng âm âm tiết 2)." },
+          { word: "advise (v)", ipa: "/ədˈvaɪz/", meaning: "khuyên bảo (trọng âm âm tiết 2)." },
+          { word: "focus (v)", ipa: "/ˈfəʊ.kəs/", meaning: "tập trung (trọng âm âm tiết 1)." },
+          { word: "discuss (v)", ipa: "/dɪˈskʌs/", meaning: "thảo luận (trọng âm âm tiết 2)." }
+        ],
+        why: "Từ <b>focus</b> có trọng âm rơi vào âm tiết thứ 1, trong khi 3 động từ 2 âm tiết còn lại đều có trọng âm rơi vào âm tiết thứ 2."
+      },
+      {
+        section: "Exercise 2. Choose the word A, B, C, or D whose main stress is different from the others in the group.",
+        id: 38,
+        instruction: "Chọn từ có vị trí trọng âm khác với các từ còn lại.",
+        headerWords: [
+          { text: "stressful", raw: "stressful" },
+          { text: "success", raw: "success" },
+          { text: "pressure", raw: "pressure" },
+          { text: "leader", raw: "leader" }
+        ],
+        choices: [
+          { text: "A. stressful", raw: "stressful" },
+          { text: "B. success", raw: "success" },
+          { text: "C. pressure", raw: "pressure" },
+          { text: "D. leader", raw: "leader" }
+        ],
+        correctRaw: "success",
+        analysis: [
+          { word: "stressful (adj)", ipa: "/ˈstres.fəl/", meaning: "căng thẳng (trọng âm âm tiết 1)." },
+          { word: "success (n)", ipa: "/səkˈses/", meaning: "sự thành công (trọng âm âm tiết 2)." },
+          { word: "pressure (n)", ipa: "/ˈpreʃ.ər/", meaning: "áp lực (trọng âm âm tiết 1)." },
+          { word: "leader (n)", ipa: "/ˈliː.dər/", meaning: "người lãnh đạo (trọng âm âm tiết 1)." }
+        ],
+        why: "Từ <b>success</b> có trọng âm rơi vào âm tiết thứ 2, trong khi 3 từ còn lại đều có trọng âm rơi vào âm tiết thứ 1."
+      },
+      {
+        section: "Exercise 2. Choose the word A, B, C, or D whose main stress is different from the others in the group.",
+        id: 39,
+        instruction: "Chọn từ có vị trí trọng âm khác với các từ còn lại.",
+        headerWords: [
+          { text: "pressure", raw: "pressure" },
+          { text: "decision", raw: "decision" },
+          { text: "friendship", raw: "friendship" },
+          { text: "guidance", raw: "guidance" }
+        ],
+        choices: [
+          { text: "A. pressure", raw: "pressure" },
+          { text: "B. decision", raw: "decision" },
+          { text: "C. friendship", raw: "friendship" },
+          { text: "D. guidance", raw: "guidance" }
+        ],
+        correctRaw: "decision",
+        analysis: [
+          { word: "pressure (n)", ipa: "/ˈpreʃ.ər/", meaning: "áp lực (trọng âm âm tiết 1)." },
+          { word: "decision (n)", ipa: "/dɪˈsɪʒ.ən/", meaning: "quyết định (trọng âm âm tiết 2)." },
+          { word: "friendship (n)", ipa: "/ˈfrend.ʃɪp/", meaning: "tình bạn (trọng âm âm tiết 1)." },
+          { word: "guidance (n)", ipa: "/ˈɡaɪ.dəns/", meaning: "sự hướng dẫn (trọng âm âm tiết 1)." }
+        ],
+        why: "Từ <b>decision</b> có trọng âm rơi vào âm tiết thứ 2 (trước đuôi <i>-sion</i>), trong khi 3 danh từ còn lại đều có trọng âm rơi vào âm tiết thứ 1."
+      },
+      {
+        section: "Exercise 2. Choose the word A, B, C, or D whose main stress is different from the others in the group.",
+        id: 40,
+        instruction: "Chọn từ có vị trí trọng âm khác với các từ còn lại.",
+        headerWords: [
+          { text: "account", raw: "account" },
+          { text: "website", raw: "website" },
+          { text: "bully", raw: "bully" },
+          { text: "teamwork", raw: "teamwork" }
+        ],
+        choices: [
+          { text: "A. account", raw: "account" },
+          { text: "B. website", raw: "website" },
+          { text: "C. bully", raw: "bully" },
+          { text: "D. teamwork", raw: "teamwork" }
+        ],
+        correctRaw: "account",
+        analysis: [
+          { word: "account (n)", ipa: "/əˈkaʊnt/", meaning: "tài khoản (trọng âm âm tiết 2)." },
+          { word: "website (n)", ipa: "/ˈweb.saɪt/", meaning: "trang web (trọng âm âm tiết 1)." },
+          { word: "bully (n/v)", ipa: "/ˈbʊl.i/", meaning: "kẻ bắt nạt (trọng âm âm tiết 1)." },
+          { word: "teamwork (n)", ipa: "/ˈtiːm.wɜːk/", meaning: "làm việc nhóm (trọng âm âm tiết 1)." }
+        ],
+        why: "Từ <b>account</b> có trọng âm rơi vào âm tiết thứ 2, trong khi 3 danh từ còn lại đều có trọng âm rơi vào âm tiết thứ 1."
+      }
+    ];
+
+    function shuffleArray(arr) {
+      const array = [...arr];
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+      return array;
+    }
+
+    let userScore = 0;
+    let completedQuestions = 0;
+    const userAnswers = {};
+
+    function renderQuestions() {
+      const container = document.getElementById('questions-container');
+      container.innerHTML = '';
+      document.getElementById('total-count').textContent = rawQuestions.length;
+
+      let currentSection = "";
+
+      rawQuestions.forEach((q) => {
+        if (q.section !== currentSection) {
+          currentSection = q.section;
+          const sectionBanner = document.createElement('div');
+          sectionBanner.className = 'section-banner';
+          sectionBanner.innerHTML = `📌 ${q.section}`;
+          container.appendChild(sectionBanner);
+        }
+
+        const card = document.createElement('div');
+        card.className = 'question-card';
+        card.id = `q-card-${q.id}`;
+
+        const headerWordsHtml = q.headerWords.map(w => w.text).join(' <span class="word-sep">|</span> ');
+        const shuffledChoices = shuffleArray(q.choices);
+
+        let choicesGridHtml = '';
+        shuffledChoices.forEach((choice) => {
+          choicesGridHtml += `
+            <button class="btn-option" data-raw="${choice.raw}" onclick="handleAnswer(${q.id}, '${choice.raw}')">
+              ${choice.text}
+            </button>
+          `;
+        });
+
+        let analysisListHtml = '';
+        q.analysis.forEach(item => {
+          analysisListHtml += `
+            <li class="exp-list-item">
+              <span class="bullet">•</span>
+              <span class="word-en">${item.word}</span>
+              <span class="ipa-badge">[ ${item.ipa} ]</span>: 
+              <span class="meaning-vn">${item.meaning}</span>
+            </li>
+          `;
+        });
+
+        card.innerHTML = `
+          <div class="q-header-box">
+            <div class="q-title-row">
+              <span class="star-icon">🌟</span> CÂU ${q.id}:
+            </div>
+            <div class="q-words-horizontal">
+              ${headerWordsHtml}
+            </div>
+          </div>
+
+          <div class="options-grid" id="options-grid-${q.id}">
+            ${choicesGridHtml}
+          </div>
+
+          <div class="explanation-box" id="exp-box-${q.id}">
+            <div class="exp-instruction-banner">
+              📌 ${q.instruction}
+            </div>
+            <div class="exp-section-title">1. Phân tích 4 đáp án chi tiết:</div>
+            <ul class="exp-list">
+              ${analysisListHtml}
+            </ul>
+            <div class="exp-why-box">
+              <div class="why-title">2. Tại sao chọn ${q.correctRaw}?</div>
+              <div class="why-text">${q.why}</div>
+            </div>
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    function handleAnswer(qId, selectedRaw) {
+      if (userAnswers[qId] !== undefined) return;
+
+      const q = rawQuestions.find(item => item.id === qId);
+      const isCorrect = (selectedRaw === q.correctRaw);
+      userAnswers[qId] = { selectedRaw, isCorrect };
+
+      completedQuestions++;
+      if (isCorrect) {
+        userScore++;
+        playDingSound();
+        triggerConfetti();
+      } else {
+        playWrongSound();
+      }
+
+      document.getElementById('completed-count').textContent = completedQuestions;
+      document.getElementById('correct-count').textContent = userScore;
+
+      const grid = document.getElementById(`options-grid-${qId}`);
+      const buttons = grid.querySelectorAll('.btn-option');
+
+      buttons.forEach(btn => {
+        btn.disabled = true;
+        const btnRaw = btn.getAttribute('data-raw');
+
+        if (btnRaw === q.correctRaw) {
+          btn.classList.add('correct');
+        } else if (btnRaw === selectedRaw && !isCorrect) {
+          btn.classList.add('wrong');
+        }
+      });
+
+      const expBox = document.getElementById(`exp-box-${qId}`);
+      if (expBox) {
+        expBox.style.display = 'block';
+      }
+    }
+
+    function showSummaryModal() {
+      const modal = document.getElementById('summaryModal');
+      const scoreText = document.getElementById('modalScore');
+      const msgText = document.getElementById('modalMessage');
+      const iconText = document.getElementById('modalIcon');
+
+      scoreText.textContent = `${userScore} / ${rawQuestions.length}`;
+      const percentage = (userScore / rawQuestions.length) * 100;
+
+      if (completedQuestions === 0) {
+        iconText.textContent = "📝";
+        msgText.innerHTML = "Em chưa làm câu hỏi nào cả! Hãy làm bài và đọc thật kỹ giải thích bên dưới từng câu nhé! 💪";
+      } else if (percentage === 100) {
+        iconText.textContent = "🏆";
+        msgText.innerHTML = "Xuất sắc tuyệt đối! Em đã làm đúng 100% trọn vẹn 40 câu hỏi. Cô Lê Hằng rất tự hào về em! 🎉";
+      } else if (percentage >= 50) {
+        iconText.textContent = "🌟";
+        msgText.innerHTML = "Kết quả rất tốt! Hãy ghi lại những từ vựng/phiên âm em còn sai vào vở để đạt điểm 10 trọn vẹn nhé! 👍";
+      } else {
+        iconText.textContent = "💡";
+        msgText.innerHTML = "Đừng nản lòng em nhé! Chìa khóa học giỏi là đọc từng giải thích, ghi từ vựng vào vở và luyện tập lại! 💪🏼";
+      }
+
+      modal.classList.add('active');
+    }
+
+    function closeSummaryModal() {
+      document.getElementById('summaryModal').classList.remove('active');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderQuestions();
+    });
+  </script>
+</body>
+</html>
